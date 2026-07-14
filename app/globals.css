@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b1220;
+  --color-panel: #121b2e;
+  --color-line: #22304d;
+  --color-accent: #22c55e;
+  --color-accent-soft: #14532d;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: radial-gradient(1200px 600px at 20% -10%, #16233d 0%, var(--color-ink) 60%);
+  color: #e6ecf6;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+}
+
+.card {
+  background: color-mix(in srgb, var(--color-panel) 92%, transparent);
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+}
+
+.btn {
+  border: 1px solid var(--color-line);
+  border-radius: 9px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.875rem;
+  background: #1a2740;
+  transition: background 120ms ease;
+}
+.btn:hover {
+  background: #24365a;
+}
+.btn-accent {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #04140a;
+  font-weight: 600;
+}
+.btn-accent:hover {
+  background: #16a34a;
+}
+
+.input {
+  background: #0e1729;
+  border: 1px solid var(--color-line);
+  border-radius: 9px;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.9rem;
+  width: 100%;
+}
+.input:focus {
+  outline: 2px solid #2f6fed;
+  outline-offset: 1px;
+}
