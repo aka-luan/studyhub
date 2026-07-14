@@ -3,8 +3,15 @@
 import { useCallback, useEffect, useState } from "react";
 
 const PREFIX = "seduc-pa:";
+const SYNC = "seduc-pa:sync";
 
-/** Estado persistido em localStorage. Retorna `loaded` para evitar flash de hidratação. */
+type SyncDetail = { key: string; value: unknown };
+
+/**
+ * Estado persistido em localStorage. Retorna `loaded` para evitar flash de hidratação.
+ * Instâncias com a mesma `key` (ex.: timer no header e no Ciclo) ficam sincronizadas
+ * via evento — o `storage` nativo não dispara na própria aba.
+ */
 export function usePersisted<T>(key: string, initial: T) {
   const [value, setValue] = useState<T>(initial);
   const [loaded, setLoaded] = useState(false);
@@ -17,6 +24,13 @@ export function usePersisted<T>(key: string, initial: T) {
       // storage indisponível ou JSON corrompido: segue com o valor inicial
     }
     setLoaded(true);
+
+    const onSync = (e: Event) => {
+      const detail = (e as CustomEvent<SyncDetail>).detail;
+      if (detail?.key === key) setValue(detail.value as T);
+    };
+    window.addEventListener(SYNC, onSync);
+    return () => window.removeEventListener(SYNC, onSync);
   }, [key]);
 
   const update = useCallback(
@@ -28,6 +42,12 @@ export function usePersisted<T>(key: string, initial: T) {
         } catch {
           // cota estourada: mantém em memória
         }
+        // microtask: não pode disparar setState de outros componentes durante o render
+        queueMicrotask(() =>
+          window.dispatchEvent(
+            new CustomEvent<SyncDetail>(SYNC, { detail: { key, value: resolved } })
+          )
+        );
         return resolved;
       });
     },

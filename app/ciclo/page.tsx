@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { TRILHA } from "@/lib/data";
 import {
   Revisao,
@@ -11,39 +11,19 @@ import {
   uid,
   usePersisted,
 } from "@/lib/store";
+import { formatarRestante, useTimer } from "@/lib/timer";
 
 export default function Ciclo() {
   const [sessoes, setSessoes] = usePersisted<Sessao[]>("sessoes", []);
   const [, setRevisoes] = usePersisted<Revisao[]>("revisoes", []);
+  const timer = useTimer();
 
   const [disciplina, setDisciplina] = useState(TRILHA[0].nome);
   const [assunto, setAssunto] = useState("");
-  const [minutos, setMinutos] = useState(50);
   const [acertos, setAcertos] = useState("");
   const [total, setTotal] = useState("");
 
-  const [restante, setRestante] = useState(50 * 60);
-  const [rodando, setRodando] = useState(false);
-  const tick = useRef<ReturnType<typeof setInterval> | null>(null);
-
-  useEffect(() => {
-    if (!rodando) return;
-    tick.current = setInterval(() => {
-      setRestante((s) => {
-        if (s <= 1) {
-          setRodando(false);
-          return 0;
-        }
-        return s - 1;
-      });
-    }, 1000);
-    return () => {
-      if (tick.current) clearInterval(tick.current);
-    };
-  }, [rodando]);
-
-  const mm = String(Math.floor(restante / 60)).padStart(2, "0");
-  const ss = String(restante % 60).padStart(2, "0");
+  const minutos = timer.duracaoMin;
 
   const registrar = (e: React.FormEvent) => {
     e.preventDefault();
@@ -93,19 +73,16 @@ export default function Ciclo() {
 
       <section className="card p-6 text-center">
         <p className="text-6xl font-semibold tabular-nums tracking-tight">
-          {mm}:{ss}
+          {formatarRestante(timer.restante)}
         </p>
         <div className="flex flex-wrap justify-center gap-2 mt-5">
-          <button className="btn btn-accent" onClick={() => setRodando((r) => !r)}>
-            {rodando ? "Pausar" : "Iniciar"}
-          </button>
           <button
-            className="btn"
-            onClick={() => {
-              setRodando(false);
-              setRestante(minutos * 60);
-            }}
+            className="btn btn-accent"
+            onClick={() => timer.alternar({ disciplina, assunto })}
           >
+            {timer.rodando ? "Pausar" : "Iniciar"}
+          </button>
+          <button className="btn" onClick={timer.zerar}>
             Zerar
           </button>
           {[25, 50, 90].map((m) => (
@@ -113,16 +90,18 @@ export default function Ciclo() {
               key={m}
               className="btn"
               onClick={() => {
-                setRodando(false);
-                setMinutos(m);
-                setRestante(m * 60);
+                timer.setDuracao(m);
+                timer.zerar();
               }}
             >
               {m} min
             </button>
           ))}
         </div>
-        <p className="text-xs text-slate-500 mt-4">Hoje: {minutosHoje} minutos registrados</p>
+        <p className="text-xs text-slate-500 mt-4">
+          Hoje: {minutosHoje} minutos registrados · o timer continua se você navegar ou
+          recarregar a página
+        </p>
       </section>
 
       <section className="card p-5">
@@ -158,7 +137,7 @@ export default function Ciclo() {
               min={1}
               className="input mt-1"
               value={minutos}
-              onChange={(e) => setMinutos(Number(e.target.value))}
+              onChange={(e) => timer.setDuracao(Number(e.target.value))}
             />
           </label>
           <div className="grid grid-cols-2 gap-3">

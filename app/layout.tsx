@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import MiniTimer from "./mini-timer";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </Link>
               ))}
             </nav>
+            <MiniTimer />
           </div>
         </header>
         <main className="mx-auto max-w-5xl px-4 py-8">{children}</main>
