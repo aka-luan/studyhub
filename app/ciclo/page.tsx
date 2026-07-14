@@ -72,7 +72,7 @@ export default function Ciclo() {
       </header>
 
       <section className="card p-6 text-center">
-        <p className="text-6xl font-semibold tabular-nums tracking-tight">
+        <p className="font-mono text-6xl font-semibold tabular-nums tracking-tight">
           {formatarRestante(timer.restante)}
         </p>
         <div className="flex flex-wrap justify-center gap-2 mt-5">

@@ -46,20 +46,27 @@ export default function Painel() {
   return (
     <div className="space-y-8">
       <section>
-        <p className="text-sm text-slate-400">{CONCURSO.orgao}</p>
-        <h1 className="text-3xl font-semibold tracking-tight mt-1">
+        <p className="kicker">{CONCURSO.orgao}</p>
+        <h1 className="text-3xl font-bold tracking-tight mt-1.5">
           {CONCURSO.vagas.toLocaleString("pt-BR")} vagas · banca {CONCURSO.banca}
         </h1>
         <p className="text-sm text-slate-400 mt-2">{CONCURSO.detalheVagas}</p>
       </section>
 
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Metric
-          rotulo={rotuloAlvo}
-          valor={dias === null ? "—" : dias >= 0 ? `${dias} dias` : "chegou"}
-          detalhe={formatarBR(alvo)}
-          destaque
-        />
+        <div className="stamp p-4">
+          <p className="kicker text-[var(--color-accent)]">{rotuloAlvo}</p>
+          <p className="mt-1 font-[family-name:var(--font-display)] text-3xl font-bold text-[var(--color-accent)]">
+            {dias === null ? "—" : dias >= 0 ? (
+              <>
+                {dias} <span className="text-base font-semibold">dias</span>
+              </>
+            ) : (
+              "chegou"
+            )}
+          </p>
+          <p className="mt-1 font-mono text-xs text-slate-400">{formatarBR(alvo)}</p>
+        </div>
         <Metric
           rotulo="Trilha pré-edital"
           valor={`${pct}%`}
@@ -131,22 +138,16 @@ function Metric({
   rotulo,
   valor,
   detalhe,
-  destaque,
 }: {
   rotulo: string;
   valor: string;
   detalhe: string;
-  destaque?: boolean;
 }) {
   return (
     <div className="card p-4">
-      <p className="text-xs uppercase tracking-wide text-slate-400">{rotulo}</p>
-      <p
-        className={`text-2xl font-semibold mt-1 ${destaque ? "text-[var(--color-accent)]" : ""}`}
-      >
-        {valor}
-      </p>
-      <p className="text-xs text-slate-500 mt-1">{detalhe}</p>
+      <p className="kicker">{rotulo}</p>
+      <p className="mt-1 font-mono text-2xl font-semibold tabular-nums">{valor}</p>
+      <p className="mt-1 text-xs text-slate-500">{detalhe}</p>
     </div>
   );
 }

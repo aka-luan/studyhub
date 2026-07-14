@@ -45,16 +45,14 @@ export default function Trilha() {
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="font-semibold">
                 {d.nome}{" "}
-                <span className="ml-2 text-xs rounded px-1.5 py-0.5 bg-[#1c2b47] text-slate-300">
-                  prioridade {d.prioridade}
-                </span>
+                <span className="chip ml-2 align-middle">prioridade {d.prioridade}</span>
               </h2>
-              <span className="text-sm text-slate-400">
+              <span className="font-mono text-sm tabular-nums text-slate-400">
                 {feitos}/{itens.length} · {pct}%
               </span>
             </div>
 
-            <div className="h-1.5 rounded bg-[#1b2942] mt-3 overflow-hidden">
+            <div className="h-1.5 rounded bg-[color-mix(in_srgb,var(--color-line)_55%,transparent)] mt-3 overflow-hidden">
               <div
                 className="h-full bg-[var(--color-accent)] transition-all"
                 style={{ width: `${pct}%` }}

@@ -143,7 +143,7 @@ export default function Edital() {
           </div>
           {blocos.map((b) => (
             <div key={b} className="mb-5">
-              <p className="text-xs uppercase tracking-wide text-slate-500 mb-2">{b}</p>
+              <p className="kicker mb-2">{b}</p>
               <ul className="space-y-1.5">
                 {itens
                   .filter((i) => i.bloco === b)

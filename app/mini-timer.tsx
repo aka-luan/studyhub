@@ -32,7 +32,7 @@ export default function MiniTimer() {
   return (
     <Link
       href="/ciclo"
-      className="ml-auto text-sm tabular-nums text-[var(--color-accent)] hover:underline whitespace-nowrap"
+      className="ml-auto font-mono text-sm tabular-nums text-[var(--color-accent)] hover:underline whitespace-nowrap"
     >
       ⏱ {tempo}
       {disciplina ? <span className="text-slate-400"> · {disciplina}</span> : null}

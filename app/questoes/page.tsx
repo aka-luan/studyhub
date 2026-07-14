@@ -128,7 +128,7 @@ export default function Questoes() {
         const mostrar = revelado[q.id];
         return (
           <article key={q.id} className="card p-5">
-            <p className="text-xs uppercase tracking-wide text-slate-500">
+            <p className="kicker">
               {idx + 1}. {q.disciplina}
             </p>
             <p className="mt-2">{q.enunciado}</p>
@@ -140,7 +140,7 @@ export default function Questoes() {
                   <li key={i}>
                     <label
                       className={`flex items-start gap-2.5 text-sm rounded px-2 py-1.5 cursor-pointer ${
-                        certa ? "bg-[var(--color-accent-soft)]" : errada ? "bg-[#4c1d1d]" : ""
+                        certa ? "bg-[var(--color-ok-soft)]" : errada ? "bg-[var(--color-err-soft)]" : ""
                       }`}
                     >
                       <input
@@ -170,7 +170,7 @@ export default function Questoes() {
               {mostrar && (
                 <span
                   className={`text-sm ${
-                    marcada === q.correta ? "text-[var(--color-accent)]" : "text-red-400"
+                    marcada === q.correta ? "text-[var(--color-ok)]" : "text-[var(--color-err)]"
                   }`}
                 >
                   {marcada === q.correta ? "Acertou" : "Errou"}

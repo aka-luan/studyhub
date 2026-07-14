@@ -1,12 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0b1220;
-  --color-panel: #121b2e;
-  --color-line: #22304d;
-  --color-accent: #22c55e;
-  --color-accent-soft: #14532d;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Pará à noite: verde-preto de mata, âmbar de vela (Círio), papel quente */
+  --color-ink: #0d1411;
+  --color-panel: #141d18;
+  --color-line: #2a392f;
+  --color-accent: #e8a53d;
+  --color-accent-soft: #3a2d11;
+  --color-ok: #4cc079;
+  --color-ok-soft: #17392a;
+  --color-err: #e0695e;
+  --color-err-soft: #3d201c;
+
+  /* escala neutra usada nas páginas (slate-*) reencarnada em cinza-verde quente */
+  --color-slate-300: #c9d3c7;
+  --color-slate-400: #94a496;
+  --color-slate-500: #6e7f71;
+  --color-slate-600: #536253;
+  --color-amber-400: #e8a53d;
+  --color-red-400: #e0695e;
+
+  --font-sans: var(--font-archivo), system-ui, -apple-system, "Segoe UI", Roboto,
+    sans-serif;
+  --font-display: var(--font-bitter), "Iowan Old Style", Georgia, serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, monospace;
 }
 
 html {
@@ -14,48 +31,116 @@ html {
 }
 
 body {
-  background: radial-gradient(1200px 600px at 20% -10%, #16233d 0%, var(--color-ink) 60%);
-  color: #e6ecf6;
+  /* pauta de caderno bem sutil sobre a mata à noite */
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 31px,
+      rgba(206, 220, 205, 0.03) 31px 32px
+    ),
+    radial-gradient(900px 480px at 80% -12%, #1b2b20 0%, transparent 62%),
+    var(--color-ink);
+  color: #ece9dd;
   min-height: 100vh;
   font-family: var(--font-sans);
 }
 
+h1,
+h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--color-accent) 80%, transparent);
+  outline-offset: 2px;
+}
+
 .card {
-  background: color-mix(in srgb, var(--color-panel) 92%, transparent);
+  background: color-mix(in srgb, var(--color-panel) 94%, transparent);
   border: 1px solid var(--color-line);
-  border-radius: 14px;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 1px 0 rgba(236, 233, 221, 0.04),
+    0 10px 28px -22px rgba(0, 0, 0, 0.9);
 }
 
 .btn {
   border: 1px solid var(--color-line);
-  border-radius: 9px;
+  border-radius: 8px;
   padding: 0.45rem 0.85rem;
   font-size: 0.875rem;
-  background: #1a2740;
-  transition: background 120ms ease;
+  background: #19241d;
+  transition: background 120ms ease, border-color 120ms ease;
 }
 .btn:hover {
-  background: #24365a;
+  background: #223127;
+  border-color: #3a4c3f;
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 .btn-accent {
   background: var(--color-accent);
   border-color: var(--color-accent);
-  color: #04140a;
+  color: #1c1203;
   font-weight: 600;
 }
 .btn-accent:hover {
-  background: #16a34a;
+  background: #d99430;
+  border-color: #d99430;
 }
 
 .input {
-  background: #0e1729;
+  background: #0e1612;
   border: 1px solid var(--color-line);
-  border-radius: 9px;
+  border-radius: 8px;
   padding: 0.5rem 0.7rem;
   font-size: 0.9rem;
   width: 100%;
 }
 .input:focus {
-  outline: 2px solid #2f6fed;
+  outline: 2px solid color-mix(in srgb, var(--color-accent) 65%, transparent);
   outline-offset: 1px;
+}
+
+/* rótulo de seção/metrica: mono espaçado, tom de fichário oficial */
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-slate-400);
+}
+
+/* etiqueta pequena (prioridade, contadores) */
+.chip {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  color: var(--color-slate-300);
+  background: color-mix(in srgb, var(--color-line) 28%, transparent);
+}
+
+/* carimbo de protocolo: destaque único do painel (contagem regressiva) */
+.stamp {
+  border: 1.5px dashed color-mix(in srgb, var(--color-accent) 55%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-accent) 6%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
